@@ -1,1 +1,57 @@
 # Decision log — Mini-shop (Task 3)
+
+## 2026-12-28 — Store structure
+
+- **Did:** Chose Redux Toolkit and decided to organize the store into two feature slices: `productsSlice` and `cartSlice`.
+- **Options considered:** One combined shop slice or two separate feature slices.
+- **Decision & justification:** I chose two slices because products and cart have different responsibilities. Separating them makes the code easier to understand, test, and maintain.
+- **Concepts explained:** Redux Toolkit slices, separation of responsibilities.
+- **TODO:** Define the state shape for products and cart.
+
+## 2026-12-29 — Cart state shape
+
+- **Did:** Decided to store only product IDs and quantities in the cart.
+- **Options considered:** Store complete product objects or store product IDs and quantities.
+- **Decision & justification:** I chose IDs and quantities to avoid duplicating product information. Product details will remain in `productsSlice`, keeping one source of truth.
+- **Concepts explained:** Normalized state, single source of truth, selectors.
+- **TODO:** Define the exact state structure for both slices.
+
+## 2026-12-29 — Products state structure
+
+- **Did:** Chose an array of product objects for `productsSlice`.
+- **Options considered:** Array of products or normalized state (objects keyed by ID).
+- **Decision & justification:** I chose an array because the mini-shop has a relatively simple product catalogue. It is easy to render, understand, and work with.
+- **Concepts explained:** Array-based state, normalized state.
+- **TODO:** Define the product and cart TypeScript types.
+
+## 2026-12-29 — Product type
+
+- **Did:** Decided to include all FakeStore API fields in the `Product` type.
+- **Options considered:** Keep all API fields or only fields currently needed by the UI.
+- **Decision & justification:** I chose all fields to preserve the complete product information and allow the interface to use additional details later.
+- **Concepts explained:** TypeScript interfaces, API response types.
+- **TODO:** Define Product, Rating, and CartItem types.
+
+## 2026-12-29 — TypeScript type conventions
+
+- **Did:** Chose `type` aliases for all data structures.
+- **Options considered:** Use `interface` for object models and `type` for unions, or use `type` consistently.
+- **Decision & justification:** I chose `type` for consistency and because it supports object shapes, unions, and other TypeScript types.
+- **Concepts explained:** TypeScript `interface` vs `type`.
+- **TODO:** Define Product, Rating, and CartItem types.
+
+## 2026-12-29 — Type organization
+
+- **Did:** Chose to keep TypeScript types inside their respective feature folders.
+- **Options considered:** One shared types file or separate feature-specific type files.
+- **Decision & justification:** I chose separate files because products and cart have different responsibilities. Keeping their types close to their features makes the project easier to navigate and maintain.
+- **Concepts explained:** Feature-based organization, co-location.
+- **TODO:** Define Product, Rating, and CartItem types.
+
+## 2026-12-29 — Store folder structure
+
+- **Did:** Chose a dedicated `src/store/` folder for Redux store configuration.
+- **Options considered:** `src/app/` or `src/store/`.
+- **Decision & justification:** I chose `src/store/` because it gives the Redux store a clearly dedicated location, separate from feature-specific code.
+- **Concepts explained:** Application configuration, feature-based project structure.
+- **TODO:** Install Redux Toolkit and React Redux; configure the store.
