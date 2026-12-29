@@ -55,3 +55,11 @@
 - **Decision & justification:** I chose `src/store/` because it gives the Redux store a clearly dedicated location, separate from feature-specific code.
 - **Concepts explained:** Application configuration, feature-based project structure.
 - **TODO:** Install Redux Toolkit and React Redux; configure the store.
+
+## 2026-12-29 — Redux dependencies
+
+- **Did:** Installed Redux Toolkit and React Redux.
+- **Options considered:** Redux Toolkit with React Redux as the selected state-management approach.
+- **Decision & justification:** I installed @reduxjs/toolkit and react-redux to prepare the project for Redux state management.
+- **Concepts explained:** Feature-based organization, co-location. Redux Toolkit and React Redux dependencies.
+- **TODO:** Configure the store and connect it to the React application.
