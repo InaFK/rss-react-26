@@ -29,8 +29,8 @@
 - **Did:** Decided to include all FakeStore API fields in the `Product` type.
 - **Options considered:** Keep all API fields or only fields currently needed by the UI.
 - **Decision & justification:** I chose all fields to preserve the complete product information and allow the interface to use additional details later.
-- **Concepts explained:** TypeScript interfaces, API response types.
-- **TODO:** Define Product, Rating, and CartItem types.
+- **Concepts explained:** TypeScript object types, nested types, API response types.
+- **TODO:** Define `Product`, `Rating`, and `CartItem` types.
 
 ## 2026-12-29 — TypeScript type conventions
 
@@ -38,7 +38,6 @@
 - **Options considered:** Use `interface` for object models and `type` for unions, or use `type` consistently.
 - **Decision & justification:** I chose `type` for consistency and because it supports object shapes, unions, and other TypeScript types.
 - **Concepts explained:** TypeScript `interface` vs `type`.
-- **TODO:** Define Product, Rating, and CartItem types.
 
 ## 2026-12-29 — Type organization
 
@@ -46,7 +45,7 @@
 - **Options considered:** One shared types file or separate feature-specific type files.
 - **Decision & justification:** I chose separate files because products and cart have different responsibilities. Keeping their types close to their features makes the project easier to navigate and maintain.
 - **Concepts explained:** Feature-based organization, co-location.
-- **TODO:** Define Product, Rating, and CartItem types.
+- **TODO:** Create the feature-specific type files.
 
 ## 2026-12-29 — Store folder structure
 
@@ -54,12 +53,18 @@
 - **Options considered:** `src/app/` or `src/store/`.
 - **Decision & justification:** I chose `src/store/` because it gives the Redux store a clearly dedicated location, separate from feature-specific code.
 - **Concepts explained:** Application configuration, feature-based project structure.
-- **TODO:** Install Redux Toolkit and React Redux; configure the store.
+- **TODO:** Configure the store and connect it to the React application.
 
 ## 2026-12-29 — Redux dependencies
 
 - **Did:** Installed Redux Toolkit and React Redux.
 - **Options considered:** Redux Toolkit with React Redux as the selected state-management approach.
-- **Decision & justification:** I installed @reduxjs/toolkit and react-redux to prepare the project for Redux state management.
-- **Concepts explained:** Feature-based organization, co-location. Redux Toolkit and React Redux dependencies.
-- **TODO:** Configure the store and connect it to the React application.
+- **Decision & justification:** I installed `@reduxjs/toolkit` and `react-redux` to prepare the project for Redux state management.
+- **Concepts explained:** Redux Toolkit and React Redux dependencies.
+
+## 2026-12-29 — Project tooling verification
+
+- **Did:** Verified the project build, linting, formatting, tests, and Husky hooks.
+- **Options considered:** Not applicable — verification of the existing project setup.
+- **Decision & justification:** The checks completed successfully. The pre-commit hook runs harness verification, linting, and formatting checks. The pre-push hook runs harness verification and tests.
+- **Concepts explained:** Git hooks, automated code quality checks, build verification, test automation.
