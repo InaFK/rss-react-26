@@ -92,3 +92,11 @@
 - **Decision & justification:** I chose `createAsyncThunk` because the project currently needs a straightforward product-fetching workflow. It integrates with the existing products slice and its loading and error states.
 - **Concepts explained:** Asynchronous Redux actions, pending/fulfilled/rejected states, API requests.
 - **TODO:** Implement product fetching and handle all three request states.
+
+## 2026-12-30 — Cart slice testing strategy
+
+- **Did:** Chose direct reducer tests for testing cart functionality.
+- **Options considered:** Testing the reducer directly or testing through a Redux store.
+- **Decision & justification:** I chose direct reducer tests because they are simple, fast, and allow me to test each cart operation independently without additional store or React setup.
+- **Concepts explained:** Reducers, actions, initial state, unit testing, and isolated tests.
+- **TODO:** Create `cartSlice.test.ts` and test adding items, increasing quantity, removing items, updating quantity, handling zero quantity, and updating a nonexistent item.
