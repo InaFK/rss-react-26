@@ -76,3 +76,19 @@
 - **Decision & justification:** I chose to calculate the total because it avoids duplicating information in the Redux store. It also helps prevent inconsistencies when product prices or cart quantities change.
 - **Concepts explained:** Derived state, single source of truth, Redux selectors, memoized selectors.
 - **TODO:** Implement a selector to calculate the cart total.
+
+## 2026-12-29 — Cart quantity reaching zero
+
+- **Did:** Decided to remove a product automatically when its quantity reaches zero.
+- **Options considered:** Remove the product at zero quantity or keep its quantity at one and require a separate Remove action.
+- **Decision & justification:** I chose automatic removal because it prevents zero-quantity items from remaining in the cart and makes quantity management more intuitive.
+- **Concepts explained:** Redux actions, cart state consistency, quantity validation.
+- **TODO:** Implement cart actions for adding, removing, and updating product quantities.
+
+## 2026-12-30 — Product data fetching strategy
+
+- **Did:** Chose Redux Toolkit `createAsyncThunk` to fetch products from FakeStore API.
+- **Options considered:** `createAsyncThunk` or RTK Query.
+- **Decision & justification:** I chose `createAsyncThunk` because the project currently needs a straightforward product-fetching workflow. It integrates with the existing products slice and its loading and error states.
+- **Concepts explained:** Asynchronous Redux actions, pending/fulfilled/rejected states, API requests.
+- **TODO:** Implement product fetching and handle all three request states.
