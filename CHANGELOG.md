@@ -68,3 +68,11 @@
 - **Options considered:** Not applicable — verification of the existing project setup.
 - **Decision & justification:** The checks completed successfully. The pre-commit hook runs harness verification, linting, and formatting checks. The pre-push hook runs harness verification and tests.
 - **Concepts explained:** Git hooks, automated code quality checks, build verification, test automation.
+
+## 2026-12-29 — Cart total calculation
+
+- **Did:** Decided to calculate the cart total using product prices from `productsSlice` and quantities from `cartSlice`.
+- **Options considered:** Store the total price in `cartSlice` or calculate it when needed using existing store data.
+- **Decision & justification:** I chose to calculate the total because it avoids duplicating information in the Redux store. It also helps prevent inconsistencies when product prices or cart quantities change.
+- **Concepts explained:** Derived state, single source of truth, Redux selectors, memoized selectors.
+- **TODO:** Implement a selector to calculate the cart total.
