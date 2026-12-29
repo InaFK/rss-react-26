@@ -1,20 +1,36 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole Mini-shop here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import type { AppDispatch, RootState } from './store/store';
+import { fetchProducts } from './features/products/productsSlice';
+
 export function App() {
+  const dispatch = useDispatch<AppDispatch>();
+
+  const { items, loading, error } = useSelector((state: RootState) => state.products);
+
+  useEffect(() => {
+    dispatch(fetchProducts());
+  }, [dispatch]);
+
   return (
     <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Mini-shop</h1>
+
+      {loading && <p>Loading products...</p>}
+
+      {error && <p role="alert">{error}</p>}
+
+      {!loading && !error && (
+        <section>
+          {items.map((product) => (
+            <article key={product.id}>
+              <img src={product.image} alt={product.title} width="100" />
+              <h2>{product.title}</h2>
+              <p>${product.price.toFixed(2)}</p>
+            </article>
+          ))}
+        </section>
+      )}
     </main>
   );
 }
