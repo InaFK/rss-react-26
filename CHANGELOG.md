@@ -100,3 +100,11 @@
 - **Decision & justification:** I chose direct reducer tests because they are simple, fast, and allow me to test each cart operation independently without additional store or React setup.
 - **Concepts explained:** Reducers, actions, initial state, unit testing, and isolated tests.
 - **TODO:** Create `cartSlice.test.ts` and test adding items, increasing quantity, removing items, updating quantity, handling zero quantity, and updating a nonexistent item.
+
+## 2026-12-30 — Choose inline cart summary
+
+- **Did:** Chose an inline cart summary displayed alongside or above the product list.
+- **Options considered:** Inline cart summary or a flyout panel.
+- **Decision & justification:** Chose the inline summary because it is simpler to implement and test. It provides a clear overview of the cart without introducing extra UI state for opening and closing a panel.
+- **Concepts explained:** An inline summary can use Redux selectors to display cart data, while Redux actions handle quantity changes and item removal.
+- **TODO:** Display cart items, quantities, and the calculated total in the inline summary.
